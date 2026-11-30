@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import type { Metadata } from "next";
 
 export const siteName = "Birthday-Cake Loading";
@@ -64,7 +64,7 @@ export function structuredData() {
         codeRepository: repoUrl,
         programmingLanguage: "TypeScript",
         runtimePlatform: "React, Next.js",
-        license: "https://www.gnu.org/licenses/agpl-3.0.html",
+        license: "https://opensource.org/licenses/MIT",
         sameAs: [repoUrl, npmUrl],
         publisher: org
       },
