@@ -5,7 +5,7 @@
 - Install: `npm install @shiftbloom-studio/birthday-cake-loading`
 - Source and full README: https://github.com/shiftbloom-studio/birthday-cake-loading
 - Package: https://www.npmjs.com/package/@shiftbloom-studio/birthday-cake-loading
-- License: AGPL-3.0-or-later (releases up to 0.3.3 were Apache-2.0). Made by shiftbloom studio: https://shiftbloom.studio
+- License: MIT (releases up to 0.3.3 were Apache-2.0). Made by shiftbloom studio: https://shiftbloom.studio
 
 ## How the tier is chosen
 
