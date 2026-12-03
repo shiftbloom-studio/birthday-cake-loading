@@ -21,7 +21,7 @@
     "react-server-dom-webpack": "^19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.0-rc.5",
+    "@cloudflare/vite-plugin": "^2.0.0-rc.7",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@vitejs/plugin-react": "^6.3.0",
