@@ -243,8 +243,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## 🧪 Testing
 
+Requires Node >=24 (CI runs 24 and 26).
+
 ```bash
-npm test
+npm test            # jest
+npm run lint        # eslint, zero warnings allowed
+npm run typecheck   # tsc --noEmit
+npm run build       # tsup + "use client" banner fix-up
 ```
 
 ## 📜 License
