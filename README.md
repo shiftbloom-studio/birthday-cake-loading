@@ -202,7 +202,7 @@ BCL also publishes runtime state to `<html data-bcl-*>` (tier, readiness, motion
 ```ts
 import { getServerCakeBootstrapFromHeaders } from "@shiftbloom-studio/birthday-cake-loading/server";
 
-const bootstrap = getServerCakeBootstrapFromHeaders(headers());
+const bootstrap = getServerCakeBootstrapFromHeaders(await headers());
 ```
 
 ## 🛰️ CakeWatchtower (runtime jank guard)
@@ -231,8 +231,8 @@ export default function App() {
 import { headers } from "next/headers";
 import { getServerCakeBootstrapFromHeaders } from "@shiftbloom-studio/birthday-cake-loading/server";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const bootstrap = getServerCakeBootstrapFromHeaders(headers());
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const bootstrap = getServerCakeBootstrapFromHeaders(await headers());
   return (
     <html lang="en">
       <body>{children}</body>

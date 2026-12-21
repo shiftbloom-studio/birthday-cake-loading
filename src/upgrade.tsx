@@ -2,6 +2,7 @@ import React from "react";
 import type { CakeFeatureKey, CakeTier } from "./types";
 import { useCake } from "./context";
 import { isCakeAllowed } from "./access";
+import { useCakeLazy, useStableValue } from "./stable";
 import { CakeWatchSwap, useCakeWatchtower } from "./watchtower";
 
 export type CakeUpgradeStrategy =
@@ -86,11 +87,8 @@ export const CakeUpgrade = <P extends object = Record<string, never>>({
   const { downgrade } = useCakeWatchtower(watchKey);
   const canUpgrade = ready && allowed && !downgrade;
 
-  const normalized = React.useMemo(() => normalizeStrategy(strategy), [strategy]);
-  const LazyComponent = React.useMemo(
-    () => (canUpgrade ? React.lazy(loader) : null),
-    [canUpgrade, loader]
-  );
+  const stableStrategy = useStableValue(strategy);
+  const normalized = React.useMemo(() => normalizeStrategy(stableStrategy), [stableStrategy]);
 
   const [target, setTarget] = React.useState<HTMLElement | null>(null);
   const [triggered, setTriggered] = React.useState(false);
@@ -191,6 +189,7 @@ export const CakeUpgrade = <P extends object = Record<string, never>>({
   }, [canUpgrade, normalized, target, triggered]);
 
   const shouldRender = canUpgrade && (normalized.type === "immediate" || triggered);
+  const LazyComponent = useCakeLazy(loader, shouldRender);
 
   const primary =
     shouldRender && LazyComponent ? (
@@ -261,9 +260,7 @@ export const CakeUpgrade = <P extends object = Record<string, never>>({
         containerProps={mergedProps}
         containerRef={
           normalized.type === "visible"
-            ? (node: HTMLElement | null) => {
-                setTarget(node);
-              }
+            ? setTarget
             : undefined
         }
       />
@@ -274,9 +271,7 @@ export const CakeUpgrade = <P extends object = Record<string, never>>({
     <Container
       ref={
         normalized.type === "visible"
-          ? (node: HTMLElement | null) => {
-              setTarget(node);
-            }
+          ? setTarget
           : undefined
       }
       {...mergedProps}
