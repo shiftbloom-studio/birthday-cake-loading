@@ -14,6 +14,8 @@
 
 - `CakeUpgrade` from `/upgrade` and `CakeDevTools` from `/devtools` now work with the `CakeProvider` from the main entry. Each of these entries used to bundle its own React context, so upgrades never loaded and the panel always showed `base`.
 
+- `CakeDevTools` no longer causes a hydration error in server-rendered apps.
+
 ## 0.4.1
 
 ### Patch Changes
