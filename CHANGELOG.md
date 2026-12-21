@@ -12,6 +12,8 @@
 
 - The package includes the type declarations for `/server` again. Without them, TypeScript projects that import `getServerCakeBootstrapFromHeaders` failed to build.
 
+- `CakeUpgrade` from `/upgrade` and `CakeDevTools` from `/devtools` now work with the `CakeProvider` from the main entry. Each of these entries used to bundle its own React context, so upgrades never loaded and the panel always showed `base`.
+
 ## 0.4.1
 
 ### Patch Changes

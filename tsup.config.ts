@@ -4,8 +4,9 @@ const shared = {
   format: ["esm", "cjs"],
   dts: true,
   sourcemap: true,
-  treeshake: true,
-  splitting: false,
+  // Code used by several entries goes into a shared chunk. Without this every entry bundles its
+  // own React context, and `/upgrade` and `/devtools` never see the provider from the main entry.
+  splitting: true,
   minify: true
 } as const;
 
