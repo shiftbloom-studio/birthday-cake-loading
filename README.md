@@ -228,14 +228,25 @@ export default function App() {
 
 ```tsx
 // app/layout.tsx
+import { Suspense } from "react";
 import { headers } from "next/headers";
+import { CakeProvider } from "@shiftbloom-studio/birthday-cake-loading";
 import { getServerCakeBootstrapFromHeaders } from "@shiftbloom-studio/birthday-cake-loading/server";
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+async function Cake({ children }: { children: React.ReactNode }) {
   const bootstrap = getServerCakeBootstrapFromHeaders(await headers());
+  return <CakeProvider bootstrap={bootstrap}>{children}</CakeProvider>;
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {/* Next.js with Cache Components needs a Suspense boundary around headers() */}
+        <Suspense>
+          <Cake>{children}</Cake>
+        </Suspense>
+      </body>
     </html>
   );
 }

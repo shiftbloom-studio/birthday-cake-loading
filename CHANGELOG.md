@@ -10,6 +10,8 @@
   - `CakeUpgrade` and `CakeLazy`: an inline `loader` such as `() => import("./rich-gallery")` no longer reloads the component and flashes the fallback on every parent render. It is replaced only when the loader resolves to a different component.
   - `CakeUpgrade`: an inline `strategy` object no longer restarts its timer or observer on every render.
 
+- The package includes the type declarations for `/server` again. Without them, TypeScript projects that import `getServerCakeBootstrapFromHeaders` failed to build.
+
 ## 0.4.1
 
 ### Patch Changes
