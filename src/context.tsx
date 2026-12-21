@@ -6,6 +6,7 @@ import { resolveCakeTier } from "./tier";
 import { resolveCakeFeatures } from "./features";
 import { getTierOverride, setTierOverride as persistTierOverride } from "./override";
 import { applySignalMatrix } from "./signal-matrix";
+import { useStableValue } from "./stable";
 
 const DEFAULT_STATE: CakeState = {
   signals: {},
@@ -93,7 +94,15 @@ export const CakeProvider = ({
   autoDetect = true,
   onChange
 }: CakeProviderProps) => {
-  const mergedConfig = React.useMemo(() => mergeConfig(config), [config]);
+  // Inline `config` objects and `onChange` functions are new on every parent render. Neither
+  // may restart detection, or an `onChange` that sets parent state would loop forever.
+  const stableConfig = useStableValue(config);
+  const mergedConfig = React.useMemo(() => mergeConfig(stableConfig), [stableConfig]);
+  const onChangeRef = React.useRef(onChange);
+  React.useInsertionEffect(() => {
+    onChangeRef.current = onChange;
+  });
+
   const [state, setState] = React.useState<CakeState>(() => {
     const bootstrapSignals = bootstrap?.signals ?? initialSignals ?? {};
     const bootstrapTier = bootstrap?.tier ?? initialTier;
@@ -114,8 +123,8 @@ export const CakeProvider = ({
     const override = getTierOverride();
     const nextState = computeState(nextSignals, mergedConfig, override);
     setState(nextState);
-    onChange?.(nextState);
-  }, [mergedConfig, onChange]);
+    onChangeRef.current?.(nextState);
+  }, [mergedConfig]);
 
   const setTierOverride = React.useCallback(
     (tier?: CakeTier) => {

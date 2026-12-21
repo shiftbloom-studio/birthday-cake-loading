@@ -2,6 +2,7 @@ import React from "react";
 import type { CakeFeatureKey, CakeTier } from "./types";
 import { useCake } from "./context";
 import { isCakeAllowed } from "./access";
+import { useCakeLazy } from "./stable";
 import { CakeWatchSwap, useCakeWatchtower } from "./watchtower";
 
 export interface CakeLayerProps {
@@ -68,12 +69,7 @@ export const CakeLazy = <P extends object = Record<string, never>>({
   const { downgrade } = useCakeWatchtower(watchKey);
   const showPrimary = ready && allowed && !downgrade;
 
-  const LazyComponent = React.useMemo((): React.LazyExoticComponent<React.ComponentType<P>> | null => {
-    if (!allowed || downgrade) {
-      return null;
-    }
-    return React.lazy(loader);
-  }, [allowed, downgrade, loader]);
+  const LazyComponent = useCakeLazy(loader, showPrimary);
 
   if (!ready || !allowed || !LazyComponent) {
     if (watchKey && fallback) {
