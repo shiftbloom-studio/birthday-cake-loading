@@ -8,8 +8,16 @@ export interface CakeDevToolsProps {
   position?: "bottom-left" | "bottom-right" | "top-left" | "top-right";
 }
 
+const subscribeToNothing = () => () => {};
+
 export const CakeDevTools = ({ initiallyOpen = false, position = "bottom-left" }: CakeDevToolsProps) => {
   const cake = useCake();
+  // The server renders nothing, so the first client render has to match that.
+  const hydrated = React.useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false
+  );
   const [open, setOpen] = React.useState(initiallyOpen);
 
   const positionStyle = React.useMemo<React.CSSProperties>(() => {
@@ -27,7 +35,7 @@ export const CakeDevTools = ({ initiallyOpen = false, position = "bottom-left" }
     }
   }, [position]);
 
-  if (typeof window === "undefined") {
+  if (!hydrated) {
     return null;
   }
 
