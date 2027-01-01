@@ -34,7 +34,7 @@ export default function VisibleGallery() {
         <button type="button" className="button" onClick={() => setPaletteIndex((v) => (v + 1) % PALETTES.length)}>
           Try another palette
         </button>
-        <span>plain CSS tiles, swap in your own media</span>
+        <span>swap in your own media</span>
       </div>
     </div>
   );
