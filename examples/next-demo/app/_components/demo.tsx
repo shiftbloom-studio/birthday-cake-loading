@@ -149,7 +149,7 @@ const RichImagesSwap = () => (
           <span>fallback</span>
         </div>
         <p className="cardBody">
-          Three grey boxes stand in for small, cheap images. From the lite tier on, <code>richImages</code> turns true
+          Three grey boxes stand in for lightweight images. From the lite tier on, <code>richImages</code> turns true
           and the full set loads.
         </p>
         <div className="tiles">
@@ -219,7 +219,7 @@ const PrivacyBannerSwap = () => {
               onChange={(e) => setPersonalization(e.target.checked)}
             />
           </label>
-          <div className="insetNote">These switches do nothing here. Connect them to your own consent tool.</div>
+          <div className="insetNote">Connect these switches to your own consent tool.</div>
         </div>
       </div>
     </CakeLayer>
@@ -422,7 +422,7 @@ export const Demo = () => {
           >
             <div className="card cardEmphasis">
               <h3 className="cardTitle">Ultra layer</h3>
-              <p className="cardBody">The extras nobody needs, for the devices that can afford them.</p>
+              <p className="cardBody">The showpiece extras, for the devices that can afford them.</p>
             </div>
           </CakeLayer>
         </div>
@@ -541,8 +541,7 @@ export const Demo = () => {
           Gating on one feature
         </h2>
         <p className="sectionLead">
-          Sometimes a tier is too coarse and the real question is narrower, like whether heavy images make sense on
-          this connection. <code>CakeLayer</code> also takes a single feature.
+          Some questions are narrower than a tier, like whether heavy images make sense on this connection. <code>CakeLayer</code> also takes a single feature.
         </p>
 
         <div className="grid">
